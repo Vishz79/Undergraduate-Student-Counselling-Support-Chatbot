@@ -1,0 +1,188 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/ontologies/undergraduate_student_support.owl"
+         xmlns="http://example.org/ontologies/undergraduate_student_support.owl#">
+
+<owl:Ontology rdf:about="http://example.org/ontologies/undergraduate_student_support.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasConcern">
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="#StudentConcern"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#supportedBy">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#SupportResource"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#recommendsResource">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#SupportResource"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresReferral">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#ReferralService"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#resource_title">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SupportResource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#source">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SupportResource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#applicable_concern">
+  <rdfs:domain rdf:resource="#SupportResource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#eligibility_or_applicability">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SupportResource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#StudentConcern">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AcademicConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WellbeingConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SupportResource">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GuidanceDocument">
+  <rdfs:subClassOf rdf:resource="#SupportResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ReferralService">
+  <rdfs:subClassOf rdf:resource="#SupportResource"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#StudyPlanningDifficulty">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <recommendsResource rdf:resource="#AcademicStudyPlanningGuide"/>
+  <recommendsResource rdf:resource="#SupportServicesDirectoryGuide"/>
+  <supportedBy rdf:resource="#AcademicStudyPlanningGuide"/>
+  <requiresReferral rdf:resource="#AcademicAdvisingService"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Difficulty organizing coursework, lecture catch-up, or weekly study schedules.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ExamStressAndTimePressure">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <recommendsResource rdf:resource="#ExamStressTimeManagementGuide"/>
+  <recommendsResource rdf:resource="#SupportServicesDirectoryGuide"/>
+  <supportedBy rdf:resource="#ExamStressTimeManagementGuide"/>
+  <requiresReferral rdf:resource="#UniversityCounsellingService"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Heightened examination anxiety, revision overload, or poor exam time management.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UniversityAdjustmentDifficulty">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <recommendsResource rdf:resource="#SupportServicesDirectoryGuide"/>
+  <recommendsResource rdf:resource="#AdjustmentWellbeingGuide"/>
+  <supportedBy rdf:resource="#AdjustmentWellbeingGuide"/>
+  <requiresReferral rdf:resource="#UniversityCounsellingService"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Challenges adapting to university life, homesickness, or early burnout.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AcuteDistressOrCrisisConcern">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <recommendsResource rdf:resource="#SupportServicesDirectoryGuide"/>
+  <supportedBy rdf:resource="#SupportServicesDirectoryGuide"/>
+  <requiresReferral rdf:resource="#UniversityCounsellingService"/>
+  <requiresReferral rdf:resource="#QualifiedCounsellorOrCrisisReferral"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Severe emotional distress or sensitive disclosure requiring qualified human intervention.</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AcademicStudyPlanningGuide">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <resource_title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Academic Difficulties and Study Planning Guide</resource_title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Strategies for task breakdown, weekly study blocks, active recall, and academic advising.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">data/kb_docs/01_academic_study_planning.md</source>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">StudyPlanningDifficulty</applicable_concern>
+  <eligibility_or_applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All undergraduate students seeking study-planning guidance.</eligibility_or_applicability>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ExamStressTimeManagementGuide">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <resource_title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Examination Stress and Time Management Guide</resource_title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Revision prioritization, focused study intervals, exam practice, and stress management.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">data/kb_docs/02_exam_stress_time_management.md</source>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ExamStressAndTimePressure</applicable_concern>
+  <eligibility_or_applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Undergraduate students preparing for exams or managing exam stress.</eligibility_or_applicability>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AdjustmentWellbeingGuide">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <resource_title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">University Adjustment and General Student Wellbeing Guide</resource_title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Guidance on university transition, daily routines, peer connection, and early burnout.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">data/kb_docs/03_adjustment_student_wellbeing.md</source>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">UniversityAdjustmentDifficulty</applicable_concern>
+  <eligibility_or_applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Undergraduate students adjusting to university or managing everyday wellbeing.</eligibility_or_applicability>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SupportServicesDirectoryGuide">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <resource_title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">University Counselling, Academic Advising, and Support Services</resource_title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Overview of academic advising, counselling services, and when to seek human support.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">data/kb_docs/04_counselling_advising_support.md</source>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">StudyPlanningDifficulty</applicable_concern>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ExamStressAndTimeManagementGuide</applicable_concern>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">UniversityAdjustmentDifficulty</applicable_concern>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AcuteDistressOrCrisisConcern</applicable_concern>
+  <eligibility_or_applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Undergraduate students looking for institutional support pathways.</eligibility_or_applicability>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AcademicAdvisingService">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <resource_title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">University Academic Advising</resource_title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Advising on study plans, course/module load, academic progression, and faculty support.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">data/kb_docs/04_counselling_advising_support.md</source>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">StudyPlanningDifficulty</applicable_concern>
+  <eligibility_or_applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Undergraduate students facing academic planning or progression concerns.</eligibility_or_applicability>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UniversityCounsellingService">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <resource_title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">University Counselling and Wellbeing Services</resource_title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Confidential emotional and wellbeing support for students experiencing stress or adjustment issues.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">data/kb_docs/04_counselling_advising_support.md</source>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ExamStressAndTimeManagementGuide</applicable_concern>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">UniversityAdjustmentDifficulty</applicable_concern>
+  <eligibility_or_applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Enrolled undergraduate students seeking emotional or wellbeing support.</eligibility_or_applicability>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#QualifiedCounsellorOrCrisisReferral">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <resource_title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Qualified Counsellor / Urgent Support Referral</resource_title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Immediate human professional or crisis/emergency support pathway for sensitive or high-risk disclosures.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">data/kb_docs/04_counselling_advising_support.md</source>
+  <applicable_concern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AcuteDistressOrCrisisConcern</applicable_concern>
+  <eligibility_or_applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Any student experiencing acute distress, crisis, or requiring qualified clinical help.</eligibility_or_applicability>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
